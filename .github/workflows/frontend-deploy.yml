@@ -27,8 +27,8 @@ jobs:
         run: |
           aws s3 sync . s3://ron-mercier101.com \
             --delete \
-            --exclude ".git/*" \
-            --exclude ".github/*"
+            --exclude "*" \
+            --include "index.html"
 
       - name: Invalidate CloudFront cache
         run: |
